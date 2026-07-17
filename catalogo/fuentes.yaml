@@ -118,42 +118,83 @@ fuentes:
     historico_disponible: true
     categoria_juridica: publico
 
-  - id: registre_habitatges_buits_catalunya
-    nombre: Registre d'habitatges buits i ocupats sense títol habilitant
-    organismo: Agència de l'Habitatge de Catalunya
-    url: https://analisi.transparenciacatalunya.cat/Habitatge/Registre-d-habitatges-buits/9a2h-9tjf
+  - id: ihb_catalunya
+    nombre: Impost sobre els habitatges buits (IHB) per municipi i exercici
+    organismo: Agència Tributària de Catalunya / Generalitat
+    url: https://analisi.transparenciacatalunya.cat/resource/w8kv-kmwv.json
     licencia: Datos abiertos Generalitat
     unidad_espacial: municipio
     periodicidad: anual
-    cobertura_temporal: 2015-actualidad
-    cobertura_universo: parcial
-    identificador: municipio
+    cobertura_temporal: 2018-2024 (verificado 2026-07)
+    cobertura_universo: solo personas juridicas sujetas al IHB
+    identificador: codigo de municipio
     restricciones_juridicas: agregado
-    pct_faltantes: desconocido
+    pct_faltantes: bajo
     enlazable_padron_ibi: solo a nivel agregado
     historico_disponible: true
     categoria_juridica: publico
     notas: >
-      Solo conteos municipales; cubre viviendas de ejecuciones hipotecarias
-      propiedad de entidades financieras u otras personas jurídicas, e
-      incluye ocupadas sin título. Benchmark agregado o validación
-      ecológica; NO es ground truth parcelario.
+      Verificado: 5.343 filas (viviendas gravadas, tenedores, superficie
+      por municipio y anio). El "Registre d'habitatges buits" administrativo
+      NO se publica como dato abierto; el IHB es el mejor proxy agregado.
+      Cubre solo personas juridicas: benchmark ecologico, NO ground truth
+      parcelario. Serie descargada en investigacion/ihb_municipi_2018_2024.csv.
+
+  - id: cedules_habitabilitat_catalunya
+    nombre: Cedules d'habitabilitat (Catalunya)
+    organismo: Agencia de l'Habitatge de Catalunya
+    url: https://analisi.transparenciacatalunya.cat/resource/3pqu-s3ga.json
+    licencia: Datos abiertos Generalitat
+    unidad_espacial: vivienda
+    periodicidad: continua
+    cobertura_temporal: historica (verificado 2026-07)
+    cobertura_universo: parcial (viviendas con cedula emitida)
+    identificador: referencia catastral + direccion con piso y puerta
+    restricciones_juridicas: publico, sin titularidad
+    pct_faltantes: desconocido
+    enlazable_padron_ibi: si (via referencia catastral)
+    historico_disponible: true
+    categoria_juridica: publico
+    notas: >
+      Verificado: 3.548.677 filas. Unico dato abierto catalan a granularidad
+      de vivienda con referencia catastral: permite medir tasas de linkage
+      direccion-referencia sin datos municipales. La ausencia o caducidad de
+      cedula es ademas un indicio (posible causa justificada u obras).
 
   - id: incasol_fiances
-    nombre: Dipòsits de fiances de lloguer (INCASÒL)
-    organismo: Institut Català del Sòl
-    url: https://analisi.transparenciacatalunya.cat/Habitatge/Fiances-de-lloguer-dipositades-a-l-INCAS-L/6q95-nbgc
+    nombre: Preu mitja del lloguer per municipi (derivado de fiances INCASOL)
+    organismo: Institut Catala del Sol / Generalitat
+    url: https://analisi.transparenciacatalunya.cat/resource/qww9-bvhh.json
     licencia: Datos abiertos Generalitat
     unidad_espacial: municipio
     periodicidad: trimestral
-    cobertura_temporal: 2005-actualidad
+    cobertura_temporal: serie larga (verificado 2026-07)
     cobertura_universo: alquiler formal
-    identificador: municipio (agregado)
-    restricciones_juridicas: agregado; el microdato requiere convenio
+    identificador: codigo territorial
+    restricciones_juridicas: agregado; el microdato de fianzas requiere convenio
     pct_faltantes: desconocido
     enlazable_padron_ibi: solo a nivel agregado
     historico_disponible: true
     categoria_juridica: publico
+
+  - id: turisme_registre_catalunya
+    nombre: Establiments d'allotjament turistic (Registre de Turisme de Catalunya)
+    organismo: Generalitat de Catalunya
+    url: https://analisi.transparenciacatalunya.cat/resource/t2h3-cgys.json
+    licencia: Datos abiertos Generalitat
+    unidad_espacial: direccion
+    periodicidad: continua
+    cobertura_temporal: estado actual (verificado 2026-07)
+    cobertura_universo: alojamiento turistico inscrito
+    identificador: numero de inscripcion + direccion
+    restricciones_juridicas: publico
+    pct_faltantes: desconocido
+    enlazable_padron_ibi: requiere linkage por direccion
+    historico_disponible: false
+    categoria_juridica: publico
+    notas: >
+      Las viviendas de uso turistico inscritas son indicio de uso
+      incompatible con desocupacion (o causa justificada segun ordenanza).
 
   - id: padron_municipal
     nombre: Padrón municipal de habitantes (microdato por hoja padronal)

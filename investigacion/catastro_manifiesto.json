@@ -1,0 +1,58 @@
+[
+  {
+    "tema": "BU",
+    "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/08/08279-TERRASSA/A.ES.SDGC.BU.08279.zip",
+    "archivo": "A.ES.SDGC.BU.08279.zip",
+    "sha256": "d628ffa0a3376594d4e8d8fc20f3f929d58bc60aa352775441ae464e62feddd5",
+    "bytes": 14124038,
+    "descargado": "2026-07-17T15:30:23.888018+00:00"
+  },
+  {
+    "tema": "BU",
+    "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/28/28065-GETAFE/A.ES.SDGC.BU.28065.zip",
+    "archivo": "A.ES.SDGC.BU.28065.zip",
+    "sha256": "5e6be4e6770b37af4cac6a769d83db43a1c16b8a5b47ab8c34090b68d525c11d",
+    "bytes": 8933629,
+    "descargado": "2026-07-17T15:30:34.734324+00:00"
+  },
+  {
+    "tema": "BU",
+    "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/46/46213-EL REAL DE GANDIA/A.ES.SDGC.BU.46213.zip",
+    "archivo": "A.ES.SDGC.BU.46213.zip",
+    "sha256": "78a574b41c5b515288c2837976a4ef16e05c636df5aa91910a5ead00793dec46",
+    "bytes": 452443,
+    "descargado": "2026-07-17T15:31:16.924158+00:00"
+  },
+  {
+    "tema": "BU",
+    "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/05/05114-MADRIGAL DE LAS ALTAS TORRES/A.ES.SDGC.BU.05114.zip",
+    "archivo": "A.ES.SDGC.BU.05114.zip",
+    "sha256": "0aa3270acbad243d3c029e7ba5dbd5f13c735d4795c06b1b84d811c78925f56f",
+    "bytes": 513302,
+    "descargado": "2026-07-17T15:31:22.327334+00:00"
+  },
+  {
+    "tema": "CP",
+    "url": "https://www.catastro.hacienda.gob.es/INSPIRE/CadastralParcels/08/08279-TERRASSA/A.ES.SDGC.CP.08279.zip",
+    "archivo": "A.ES.SDGC.CP.08279.zip",
+    "sha256": "6ec942e6f9556f641823794c56e663c8f6a3aeb358d763acdfb1f5f2dff378f3",
+    "bytes": 7264352,
+    "descargado": "2026-07-17T15:31:33.912248+00:00"
+  },
+  {
+    "tema": "AD",
+    "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Addresses/08/08279-TERRASSA/A.ES.SDGC.AD.08279.zip",
+    "archivo": "A.ES.SDGC.AD.08279.zip",
+    "sha256": "eb1fb163224efa714d8ec4893119472dfd55ced5c63e6a84eceeebe34de34202",
+    "bytes": 1182909,
+    "descargado": "2026-07-17T15:31:39.246062+00:00"
+  },
+  {
+    "tema": "BU",
+    "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/46/46133-GANDIA/A.ES.SDGC.BU.46133.zip",
+    "archivo": "A.ES.SDGC.BU.46133.zip",
+    "sha256": "01333f77f089d6b635fcc0c2aeac86c937b21adf406b5b9504e83e907ae722f3",
+    "bytes": 6552417,
+    "descargado": "2026-07-17T15:32:34.741019+00:00"
+  }
+]

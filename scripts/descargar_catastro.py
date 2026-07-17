@@ -22,6 +22,7 @@ import hashlib
 import json
 import re
 import sys
+import urllib.parse
 import urllib.request
 import zipfile
 from datetime import datetime, timezone
@@ -37,8 +38,10 @@ ATOM = "{http://www.w3.org/2005/Atom}"
 
 
 def _leer(url: str) -> bytes:
+    # los feeds de Catastro contienen rutas con espacios y acentos sin escapar
+    url = urllib.parse.quote(url, safe=":/?&=%")
     req = urllib.request.Request(url, headers={"User-Agent": "vivienda-vacia/0.1"})
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with urllib.request.urlopen(req, timeout=120) as r:
         return r.read()
 
 
@@ -61,7 +64,12 @@ def descargar_municipio(tema: str, provincia: str, municipio: str, destino: Path
     if not provincial:
         raise SystemExit(f"provincia {provincia!r} no encontrada en el feed {tema}")
     municipales = entradas_atom(provincial[0]["href"])
-    objetivo = [e for e in municipales if municipio.lower() in e["titulo"].lower()]
+    # los títulos son "NNNNN-NOMBRE <tema>"; preferir coincidencia exacta del nombre
+    def nombre(e):
+        n = e["titulo"].split("-", 1)[-1].strip().lower()
+        return re.sub(r"\s+(buildings|cadastral parcels|addresses)$", "", n)
+    exactos = [e for e in municipales if nombre(e) == municipio.lower()]
+    objetivo = exactos or [e for e in municipales if municipio.lower() in nombre(e)]
     if not objetivo:
         disponibles = ", ".join(e["titulo"] for e in municipales[:10])
         raise SystemExit(f"municipio {municipio!r} no encontrado; primeros: {disponibles}")

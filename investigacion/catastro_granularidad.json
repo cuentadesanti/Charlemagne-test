@@ -1,0 +1,30 @@
+{
+  "Terrassa (08279) BU": {
+    "Building": 25883,
+    "BuildingPart": 101745,
+    "numberOfDwellings_total": 99189
+  },
+  "Terrassa (08279) CP": {
+    "CadastralParcel": 29078,
+    "numberOfDwellings_total": 0
+  },
+  "Terrassa (08279) AD": {
+    "Address": 33131,
+    "numberOfDwellings_total": 0
+  },
+  "Getafe (28065) BU": {
+    "Building": 15030,
+    "BuildingPart": 77780,
+    "numberOfDwellings_total": 80780
+  },
+  "Gandia (46133) BU": {
+    "Building": 8506,
+    "BuildingPart": 37322,
+    "numberOfDwellings_total": 54153
+  },
+  "Madrigal de las Altas Torres (05114) BU": {
+    "Building": 1352,
+    "BuildingPart": 3469,
+    "numberOfDwellings_total": 1024
+  }
+}
