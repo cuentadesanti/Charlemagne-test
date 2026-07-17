@@ -27,29 +27,36 @@ trabajo de campo).
 
 ## Fase 1 — Auditoría institucional (requiere red y trabajo humano)
 
-- ⬜ Base de municipios candidatos (búsqueda web sistemática de ordenanzas
-  aprobadas; descargar y clasificar PDFs/HTML)
-- ⬜ Extracción estructurada de cada ordenanza (definición, umbrales,
-  recargo, medios de prueba, audiencia, causas, área responsable) →
-  tabla comparativa
-- ⬜ Contratos públicos, memorias, actas y prensa sobre inspección de
-  vivienda vacía; contactos institucionales públicos
-- 🔶 Ranking de municipios con la rúbrica de viabilidad
-  (`scorecard.criterios_viabilidad_institucional`, ya computable)
+- ✅ Base de municipios candidatos con tabla comparativa de ordenanzas
+  (16 municipios, niveles de verificación P/S/B:
+  `investigacion/ordenanzas_municipios.md`)
+- ✅ Extracción estructurada de las ordenanzas primarias (Mataró, Sabadell,
+  Terrassa, Vitoria, Donostia: definición, umbrales, recargo, prueba,
+  audiencia, causas, área responsable)
+- 🔶 Contratos públicos, memorias y actas — parcial (evidencia de
+  implementación: Vitoria 4.120 viviendas 2026, censo Barcelona 2019);
+  falta barrido de perfiles de contratante
+- ✅ Ranking preliminar de municipios con la rúbrica computable
+  (`scripts/ranking_municipios.py` → `investigacion/ranking_municipios.md`)
 - ⬜ 8-12 entrevistas por municipio (guía lista) y fichas conforme al schema
 - ⬜ Carta de interés firmada — **evidencia clave para el fellowship**
 
 ## Fase 2 — Auditoría de datos (mixta)
 
-- ⬜ Descarga INSPIRE de una muestra diversa de municipios + conteos de
-  inmuebles/parcelas/edificios/direcciones por municipio (script listo)
-- ⬜ Tasa de correspondencia direcciones Catastro ↔ callejeros ↔ registros
-- ⬜ Inventario de registros autonómicos (fianzas, turística, protegida,
-  vacía, rehabilitación, inhabitabilidad, ejecuciones)
-- ⬜ Serie histórica completa del registro catalán + documentación de
-  cobertura y cambios metodológicos
-- ⬜ Mapas de intensidad de uso (Censo INE por consumo eléctrico) y
-  comparación entre definiciones de vivienda vacía
+- ✅ Descarga INSPIRE de muestra diversa (Terrassa, Getafe, Gandia,
+  Madrigal) + conteos programáticos de granularidad
+  (`investigacion/catastro_granularidad.md`)
+- 🔶 Tasa de correspondencia — primer dato real: 92,3% de cédulas de
+  habitabilidad de Terrassa con referencia catastral válida
+  (`investigacion/linkage_cedulas_terrassa.md`); falta contraste con
+  callejero municipal
+- ✅ Inventario de registros autonómicos verificado por CCAA
+  (`investigacion/registros_autonomicos.md`)
+- ✅ Serie IHB catalana 2018-2024 descargada y documentada; el registro
+  administrativo no es dato abierto (`investigacion/registro_catalan.md`)
+- 🔶 Censo INE por consumo eléctrico descargado y procesado a CSV municipal
+  con validación cruzada INE↔INSPIRE (`investigacion/ine_intensidad_uso.md`);
+  faltan mapas y comparación formal de definiciones
 
 ## Fase 3 — Ground truth y experimento (requiere socio municipal)
 
