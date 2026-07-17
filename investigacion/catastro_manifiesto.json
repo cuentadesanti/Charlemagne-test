@@ -54,5 +54,21 @@
     "sha256": "01333f77f089d6b635fcc0c2aeac86c937b21adf406b5b9504e83e907ae722f3",
     "bytes": 6552417,
     "descargado": "2026-07-17T15:32:34.741019+00:00"
+  },
+  {
+    "tema": "BU",
+    "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/08/08120-MATARO/A.ES.SDGC.BU.08120.zip",
+    "archivo": "A.ES.SDGC.BU.08120.zip",
+    "sha256": "f387d4349b35a2f33531c479dc71d858b689974ffc592be75eebe0ace80b6a2b",
+    "bytes": 6912637,
+    "descargado": "2026-07-17T17:57:28.006467+00:00"
+  },
+  {
+    "tema": "BU",
+    "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/25/25900-LLEIDA/A.ES.SDGC.BU.25900.zip",
+    "archivo": "A.ES.SDGC.BU.25900.zip",
+    "sha256": "0f24fcea51e65df0e93bd74cc77a13e32efbf6abd34217dc53e6c6cfae094e74",
+    "bytes": 8273276,
+    "descargado": "2026-07-17T17:57:40.012823+00:00"
   }
 ]

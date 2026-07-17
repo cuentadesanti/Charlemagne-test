@@ -1,0 +1,130 @@
+[
+  {
+    "municipio": "Terrassa",
+    "cardinalidad": {
+      "filas": 97433,
+      "id_cedula_unicos": 97433,
+      "numero_cedula_unicos": 94578,
+      "refs_informadas": 90167,
+      "refs_20c_validas": 89961,
+      "refs_unicas": 61242,
+      "ratio_filas_por_ref_unica": 1.47,
+      "dist_cedulas_por_ref": {
+        "1": 40487,
+        "2": 16658,
+        "3": 2806,
+        "4+": 1291
+      },
+      "max_cedulas_una_ref": 130,
+      "por_decada_resolucio": {
+        "1920s": 1,
+        "1930s": 1,
+        "1980s": 1622,
+        "1990s": 16534,
+        "2000s": 31267,
+        "2010s": 24442,
+        "2020s": 21694
+      },
+      "refs_con_cedula_vigente": 34874,
+      "pct_refs_vigentes": 56.9
+    },
+    "linkage": {
+      "parcelas_bu_inspire": 25883,
+      "viviendas_inspire_total": 99189,
+      "parcelas_con_cedulas": 15522,
+      "parcelas_match_exacto": 15078,
+      "parcelas_no_encontradas": 444,
+      "pct_parcelas_match": 97.1,
+      "refs_unicas_enlazadas": 60702,
+      "cobertura_refs_sobre_viviendas_inspire": 61.2,
+      "viviendas_inspire_en_parcelas_con_cedula": 88885,
+      "cobertura_parque_alcanzado": 89.6,
+      "parcelas_sobrecubiertas_cedulas_gt_viviendas": 394,
+      "parcelas_infracubiertas_10mas_viv_lt20pct": 56
+    }
+  },
+  {
+    "municipio": "Mataró",
+    "cardinalidad": {
+      "filas": 53390,
+      "id_cedula_unicos": 53390,
+      "numero_cedula_unicos": 52339,
+      "refs_informadas": 48688,
+      "refs_20c_validas": 48597,
+      "refs_unicas": 33182,
+      "ratio_filas_por_ref_unica": 1.46,
+      "dist_cedulas_por_ref": {
+        "1": 22365,
+        "2": 8930,
+        "3": 1232,
+        "4+": 655
+      },
+      "max_cedulas_una_ref": 91,
+      "por_decada_resolucio": {
+        "1980s": 1298,
+        "1990s": 9282,
+        "2000s": 14644,
+        "2010s": 16241,
+        "2020s": 11384
+      },
+      "refs_con_cedula_vigente": 20186,
+      "pct_refs_vigentes": 60.8
+    },
+    "linkage": {
+      "parcelas_bu_inspire": 11906,
+      "viviendas_inspire_total": 52461,
+      "parcelas_con_cedulas": 8316,
+      "parcelas_match_exacto": 7993,
+      "parcelas_no_encontradas": 323,
+      "pct_parcelas_match": 96.1,
+      "refs_unicas_enlazadas": 32787,
+      "cobertura_refs_sobre_viviendas_inspire": 62.5,
+      "viviendas_inspire_en_parcelas_con_cedula": 48417,
+      "cobertura_parque_alcanzado": 92.3,
+      "parcelas_sobrecubiertas_cedulas_gt_viviendas": 193,
+      "parcelas_infracubiertas_10mas_viv_lt20pct": 61
+    }
+  },
+  {
+    "municipio": "Lleida (control)",
+    "cardinalidad": {
+      "filas": 59510,
+      "id_cedula_unicos": 59510,
+      "numero_cedula_unicos": 58332,
+      "refs_informadas": 51157,
+      "refs_20c_validas": 51022,
+      "refs_unicas": 34880,
+      "ratio_filas_por_ref_unica": 1.46,
+      "dist_cedulas_por_ref": {
+        "1": 25142,
+        "2": 7610,
+        "3": 1281,
+        "4+": 847
+      },
+      "max_cedulas_una_ref": 105,
+      "por_decada_resolucio": {
+        "1980s": 1915,
+        "1990s": 9531,
+        "2000s": 19709,
+        "2010s": 14473,
+        "2020s": 13333
+      },
+      "refs_con_cedula_vigente": 20120,
+      "pct_refs_vigentes": 57.7
+    },
+    "linkage": {
+      "parcelas_bu_inspire": 13619,
+      "viviendas_inspire_total": 66127,
+      "parcelas_con_cedulas": 6578,
+      "parcelas_match_exacto": 6262,
+      "parcelas_no_encontradas": 316,
+      "pct_parcelas_match": 95.2,
+      "refs_unicas_enlazadas": 34515,
+      "cobertura_refs_sobre_viviendas_inspire": 52.2,
+      "viviendas_inspire_en_parcelas_con_cedula": 60497,
+      "cobertura_parque_alcanzado": 91.5,
+      "parcelas_sobrecubiertas_cedulas_gt_viviendas": 168,
+      "parcelas_infracubiertas_10mas_viv_lt20pct": 178
+    }
+  }
+]

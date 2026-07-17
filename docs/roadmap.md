@@ -38,6 +38,14 @@ trabajo de campo).
   falta barrido de perfiles de contratante
 - ✅ Ranking preliminar de municipios con la rúbrica computable
   (`scripts/ranking_municipios.py` → `investigacion/ranking_municipios.md`)
+- ✅ Funnel institucional reconstruido con huecos explícitos para 5
+  municipios + comparación con control
+  (`investigacion/funnel_institucional.md`)
+- ✅ Simulador de valor incremental de fuentes E1-E6
+  (`scripts/valor_informacion.py`)
+- ✅ Paquete de contacto con cifras propias y 6 preguntas concretas
+  (`investigacion/paquete_contacto.md`) + memorándum preliminar
+  (`investigacion/memorandum_preliminar.md`)
 - ⬜ 8-12 entrevistas por municipio (guía lista) y fichas conforme al schema
 - ⬜ Carta de interés firmada — **evidencia clave para el fellowship**
 
@@ -46,10 +54,11 @@ trabajo de campo).
 - ✅ Descarga INSPIRE de muestra diversa (Terrassa, Getafe, Gandia,
   Madrigal) + conteos programáticos de granularidad
   (`investigacion/catastro_granularidad.md`)
-- 🔶 Tasa de correspondencia — primer dato real: 92,3% de cédulas de
-  habitabilidad de Terrassa con referencia catastral válida
-  (`investigacion/linkage_cedulas_terrassa.md`); falta contraste con
-  callejero municipal
+- ✅ Tasa de correspondencia — auditoría de cardinalidad y grafo de linkage
+  cédula→parcela→edificio en Terrassa, Mataró y Lleida (control): 95-97%
+  de match exacto, ~90% del parque alcanzado, factor 1,46 cédulas/vivienda
+  (`investigacion/auditoria_cedulas.md`); falta contraste con callejero
+  municipal
 - ✅ Inventario de registros autonómicos verificado por CCAA
   (`investigacion/registros_autonomicos.md`)
 - ✅ Serie IHB catalana 2018-2024 descargada y documentada; el registro

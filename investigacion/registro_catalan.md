@@ -47,9 +47,10 @@ Top municipios 2024: Barcelona (880), **Terrassa (730)**, L'Hospitalet
   promotoras). Excluye por diseño a los titulares personas físicas — que
   son precisamente el objetivo del recargo del IBI de la Ley 12/2023
   (≥4 viviendas). **No es ground truth parcelario ni universal.**
-- **Uso legítimo**: benchmark agregado municipal, variable auxiliar para
-  validación ecológica (¿correlacionan nuestras predicciones agregadas con
-  las viviendas gravadas?), y señal de qué municipios tienen bolsa de
+- **Uso legítimo**: *aggregate external consistency benchmark* — contraste
+  de consistencia externa a nivel agregado (¿son coherentes nuestras
+  estimaciones municipales con las viviendas gravadas?), nunca validación
+  del ranking individual; y señal de qué municipios tienen bolsa de
   vivienda vacía "institucional" (Terrassa, Sabadell, Mataró destacan —
   los tres con historial de política activa de vivienda vacía).
 - **Ruptura de serie**: el salto 2023→2024 (+86%) y el mínimo de 2023
