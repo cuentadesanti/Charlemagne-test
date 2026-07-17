@@ -1,0 +1,60 @@
+COVER LETTER — [Fellowship / Programa]
+[Nombre] · [correo] · [teléfono] · [fecha]
+Repositorio: https://github.com/cuentadesanti/Charlemagne-test (rama claude/vivienda-vacia-factibilidad-b58d61)
+
+---
+
+[BORRADOR — sustituye o borra lo que no te sirva. Los tres párrafos de
+resultados están respaldados por docs/afirmaciones.csv y los informes de
+investigacion/.]
+
+Dear [Selection Committee],
+
+Spain has solid housing denominators and a fragmented infrastructure for
+turning them into decisions. Municipalities recently gained the legal
+authority to surcharge long-term vacant housing (Ley 12/2023), yet most
+lack an operational process for identifying and verifying candidate
+dwellings. My project asks a narrow, decision-first question: with the
+same fixed inspection budget, how many more legally actionable cases
+would a better-ordered candidate list have found?
+
+Rather than proposing to explore whether this is feasible, I have already
+begun testing it. Preliminary feasibility work across four municipalities
+shows that open INSPIRE cadastral data accurately reproduce more than 98%
+of the municipal housing stock, but identify dwellings only as
+building-level counts rather than actionable residential units. In
+Catalonia, however, an open register of 3.55 million habitability
+certificates provides a previously underused dwelling-level
+administrative spine: in Terrassa, 92.3% of records carry a valid
+cadastral reference, and 95-97% of certificate parcels link exactly to
+INSPIRE buildings covering roughly 90% of the housing stock. Finally, a
+review of sixteen municipal regimes reveals a recurring implementation
+gap: legal authority to surcharge vacancy without an operational process
+to identify and verify candidates — Santiago de Compostela has the
+ordinance in force and zero applications, while Vitoria-Gasteiz, with an
+executable administrative rule, surcharged 4,120 dwellings in 2026.
+
+The project will first construct and audit a reproducible,
+dwelling-linked residential data spine using open cadastral, habitability
+and census records. It will then test whether adding secure municipal
+administrative evidence improves inspection prioritization under a fixed
+budget. Where historical inspection outcomes are available, the
+evaluation will compare confirmed actionable cases per inspection against
+current rule-based selection. Where they are not, the open-data
+infrastructure will support aggregate benchmarking and decision
+simulations without claiming dwelling-level ground truth.
+
+The technical risk is largely retired: the data model, selection
+policies, evaluation design (temporal and leave-one-municipality-out
+splits, block bootstrap, pre-registered null hypothesis), power analysis
+and go/no-go scorecard are built, tested and open. The remaining risk is
+institutional access — municipal tax rolls and closed inspection case
+files — and I have converted it into a concrete contact package for the
+two best-instrumented candidate municipalities (Terrassa and Mataró),
+with measured linkage quality and six specific operational questions.
+
+[Párrafo personal: quién eres, por qué tú, encaje con el programa.]
+
+Thank you for your consideration.
+
+[Firma]
