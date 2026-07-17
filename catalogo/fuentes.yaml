@@ -1,0 +1,232 @@
+# Catálogo reproducible de fuentes de datos abiertas relevantes.
+# Cada entrada rellena la tabla de factibilidad (vivienda_vacia.catalog).
+#
+# categoria_juridica:
+#   publico       - dato abierto, uso libre con atribución
+#   interno       - dato administrativo utilizable dentro del ayuntamiento
+#   convenio      - requiere convenio con tercero (p. ej. empresa de agua)
+#   eipd          - requiere evaluación de impacto de protección de datos
+#   problematico  - especialmente problemático (evitar en el prototipo)
+#
+# Nota: URLs comprobables con scripts/comprobar_fuentes.py; los checksums se
+# registran al descargar con scripts/descargar_catastro.py.
+
+fuentes:
+  - id: catastro_inspire_bu
+    nombre: Catastro INSPIRE - Buildings (BU)
+    organismo: Dirección General del Catastro
+    url: https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml
+    licencia: Uso libre con atribución (condiciones DG Catastro)
+    unidad_espacial: edificio
+    periodicidad: semestral
+    cobertura_temporal: estado actual (sin histórico)
+    cobertura_universo: 1.0
+    identificador: referencia catastral de parcela (14) / gml:id
+    restricciones_juridicas: sin datos personales; sin titularidad
+    pct_faltantes: desconocido
+    enlazable_padron_ibi: si (via referencia catastral)
+    historico_disponible: false
+    categoria_juridica: publico
+    notas: >
+      Incluye numberOfDwellings y BuildingPart. La granularidad es edificio,
+      no vivienda: sirve para construir el denominador de viviendas por
+      edificio, no para observar unidades individuales.
+
+  - id: catastro_inspire_cp
+    nombre: Catastro INSPIRE - Cadastral Parcels (CP)
+    organismo: Dirección General del Catastro
+    url: https://www.catastro.hacienda.gob.es/INSPIRE/CadastralParcels/ES.SDGC.CP.atom.xml
+    licencia: Uso libre con atribución
+    unidad_espacial: parcela
+    periodicidad: semestral
+    cobertura_temporal: estado actual
+    cobertura_universo: 1.0
+    identificador: referencia catastral de parcela (14)
+    restricciones_juridicas: sin datos personales
+    pct_faltantes: desconocido
+    enlazable_padron_ibi: si
+    historico_disponible: false
+    categoria_juridica: publico
+
+  - id: catastro_inspire_ad
+    nombre: Catastro INSPIRE - Addresses (AD)
+    organismo: Dirección General del Catastro
+    url: https://www.catastro.hacienda.gob.es/INSPIRE/Addresses/ES.SDGC.AD.atom.xml
+    licencia: Uso libre con atribución
+    unidad_espacial: direccion
+    periodicidad: semestral
+    cobertura_temporal: estado actual
+    cobertura_universo: 1.0
+    identificador: referencia catastral + direccion normalizada
+    restricciones_juridicas: sin datos personales
+    pct_faltantes: desconocido
+    enlazable_padron_ibi: si
+    historico_disponible: false
+    categoria_juridica: publico
+
+  - id: catastro_ovc
+    nombre: Servicios libres OVC (consulta de datos catastrales no protegidos)
+    organismo: Dirección General del Catastro
+    url: https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx
+    licencia: Uso libre con condiciones
+    unidad_espacial: vivienda
+    periodicidad: continua
+    cobertura_temporal: estado actual
+    cobertura_universo: 1.0
+    identificador: referencia catastral de bien inmueble (20)
+    restricciones_juridicas: datos protegidos (titularidad, valor) excluidos
+    pct_faltantes: desconocido
+    enlazable_padron_ibi: si
+    historico_disponible: false
+    categoria_juridica: publico
+    notas: >
+      Consulta_DNP devuelve uso, superficie y año por bien inmueble: es la
+      única vía abierta de aproximarse a la unidad vivienda, aunque con
+      límites de volumen de consulta.
+
+  - id: ine_censo_viviendas_electricidad
+    nombre: Censo de Población y Viviendas 2021 - viviendas según consumo eléctrico
+    organismo: INE
+    url: https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176992&menu=resultados&idp=1254735572981
+    licencia: Datos abiertos INE
+    unidad_espacial: municipio
+    periodicidad: censal (2021)
+    cobertura_temporal: "2021"
+    cobertura_universo: 1.0
+    identificador: codigo INE municipio / distrito
+    restricciones_juridicas: >
+      El INE no publica consumo individual por vivienda: solo agregados.
+      Sirve para calibracion agregada, no para ordenar viviendas concretas.
+    pct_faltantes: bajo
+    enlazable_padron_ibi: solo a nivel agregado
+    historico_disponible: false
+    categoria_juridica: publico
+
+  - id: ine_atlas_renta
+    nombre: Atlas de Distribución de Renta de los Hogares
+    organismo: INE
+    url: https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177088&menu=ultiDatos&idp=1254735976608
+    licencia: Datos abiertos INE
+    unidad_espacial: seccion_censal
+    periodicidad: anual
+    cobertura_temporal: 2015-actualidad
+    cobertura_universo: 1.0
+    identificador: seccion censal
+    restricciones_juridicas: agregado, sin datos personales
+    pct_faltantes: bajo
+    enlazable_padron_ibi: solo a nivel agregado
+    historico_disponible: true
+    categoria_juridica: publico
+
+  - id: registre_habitatges_buits_catalunya
+    nombre: Registre d'habitatges buits i ocupats sense títol habilitant
+    organismo: Agència de l'Habitatge de Catalunya
+    url: https://analisi.transparenciacatalunya.cat/Habitatge/Registre-d-habitatges-buits/9a2h-9tjf
+    licencia: Datos abiertos Generalitat
+    unidad_espacial: municipio
+    periodicidad: anual
+    cobertura_temporal: 2015-actualidad
+    cobertura_universo: parcial
+    identificador: municipio
+    restricciones_juridicas: agregado
+    pct_faltantes: desconocido
+    enlazable_padron_ibi: solo a nivel agregado
+    historico_disponible: true
+    categoria_juridica: publico
+    notas: >
+      Solo conteos municipales; cubre viviendas de ejecuciones hipotecarias
+      propiedad de entidades financieras u otras personas jurídicas, e
+      incluye ocupadas sin título. Benchmark agregado o validación
+      ecológica; NO es ground truth parcelario.
+
+  - id: incasol_fiances
+    nombre: Dipòsits de fiances de lloguer (INCASÒL)
+    organismo: Institut Català del Sòl
+    url: https://analisi.transparenciacatalunya.cat/Habitatge/Fiances-de-lloguer-dipositades-a-l-INCAS-L/6q95-nbgc
+    licencia: Datos abiertos Generalitat
+    unidad_espacial: municipio
+    periodicidad: trimestral
+    cobertura_temporal: 2005-actualidad
+    cobertura_universo: alquiler formal
+    identificador: municipio (agregado)
+    restricciones_juridicas: agregado; el microdato requiere convenio
+    pct_faltantes: desconocido
+    enlazable_padron_ibi: solo a nivel agregado
+    historico_disponible: true
+    categoria_juridica: publico
+
+  - id: padron_municipal
+    nombre: Padrón municipal de habitantes (microdato por hoja padronal)
+    organismo: cada ayuntamiento
+    url: https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177012&menu=ultiDatos&idp=1254734710990
+    licencia: interno municipal
+    unidad_espacial: vivienda
+    periodicidad: continua
+    cobertura_temporal: historico segun municipio
+    cobertura_universo: 1.0
+    identificador: direccion (requiere normalizacion para enlazar con ref. catastral)
+    restricciones_juridicas: >
+      Dato personal. Uso interno municipal para fines propios con base
+      juridica; la Ley 12/2023 admite el padron como indicio de
+      desocupacion. Requiere seudonimizacion y minimizacion.
+    pct_faltantes: bajo
+    enlazable_padron_ibi: requiere linkage por direccion
+    historico_disponible: true
+    categoria_juridica: interno
+
+  - id: consumo_agua_municipal
+    nombre: Consumo de agua por contrato (empresa municipal o concesionaria)
+    organismo: empresa de aguas de cada municipio
+    url: https://www.example.invalid/definir-por-municipio
+    licencia: convenio
+    unidad_espacial: vivienda
+    periodicidad: mensual o bimestral
+    cobertura_temporal: variable
+    cobertura_universo: alta
+    identificador: poliza/contrato + direccion
+    restricciones_juridicas: >
+      Dato de tercero: requiere convenio y, dado el tratamiento sistematico,
+      evaluacion de impacto (EIPD). Admitido como indicio por la normativa
+      de vivienda.
+    pct_faltantes: desconocido
+    enlazable_padron_ibi: requiere linkage por direccion/contrato
+    historico_disponible: si (segun empresa)
+    categoria_juridica: convenio
+
+  - id: consumo_electrico_distribuidora
+    nombre: Consumo eléctrico por CUPS (distribuidora)
+    organismo: distribuidoras electricas / Datadis
+    url: https://datadis.es
+    licencia: convenio / autorizacion
+    unidad_espacial: vivienda
+    periodicidad: mensual
+    cobertura_temporal: ~3 anios
+    cobertura_universo: alta
+    identificador: CUPS + direccion
+    restricciones_juridicas: >
+      Individual solo con habilitacion legal o convenio; el INE ya ha
+      senalado que el consumo por vivienda no es publicable como dato
+      abierto. Requiere EIPD.
+    pct_faltantes: desconocido
+    enlazable_padron_ibi: requiere linkage por direccion
+    historico_disponible: si
+    categoria_juridica: eipd
+
+  - id: anuncios_inmobiliarios
+    nombre: Anuncios de venta o alquiler (portales)
+    organismo: portales privados
+    url: https://www.idealista.com/labs/
+    licencia: segun API y terminos de uso
+    unidad_espacial: direccion aproximada
+    periodicidad: continua
+    cobertura_temporal: reciente
+    cobertura_universo: parcial y sesgada
+    identificador: direccion aproximada (linkage debil)
+    restricciones_juridicas: >
+      Solo mediante APIs o acuerdos que respeten terminos de uso, robots.txt
+      y licencias. El scraping juridicamente dudoso queda excluido del
+      pipeline por diseno.
+    pct_faltantes: alto
+    enlazable_padron_ibi: dificil
+    historico_disponible: limitado
+    categoria_juridica: problematico

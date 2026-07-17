@@ -1,0 +1,96 @@
+# Diccionario de resultados y estados administrativos de expedientes de
+# vivienda vacía, con las reglas de clasificación que exige el diseño de
+# evaluación. La etiqueta principal del proyecto es `confirmado` (vivienda
+# legalmente declarada desocupada con carácter permanente), no el mero
+# indicio ni la apariencia durante una visita.
+
+estados:
+  confirmado:
+    descripcion: >
+      Declaración administrativa firme de desocupación tras audiencia al
+      titular, sin recurso o con recurso desestimado.
+    es_positivo: true
+    reglas:
+      - resolucion.decision == 'declarada_desocupada'
+      - resolucion.audiencia_realizada == 1
+      - resolucion.recurso == 0 or resolucion.resultado_recurso == 'confirmada'
+
+  recurrido_confirmado:
+    descripcion: Declaración recurrida y confirmada en vía administrativa o judicial.
+    es_positivo: true
+    reglas:
+      - resolucion.decision == 'declarada_desocupada'
+      - resolucion.recurso == 1
+      - resolucion.resultado_recurso == 'confirmada'
+
+  descartado:
+    descripcion: >
+      Inspección o revisión administrativa concluye ocupación efectiva u
+      otra circunstancia que cierra el expediente sin declaración.
+    es_positivo: false
+    reglas:
+      - resolucion.decision == 'archivado'
+
+  causa_justificada:
+    descripcion: >
+      Desocupación acreditada pero con causa justificada admitida
+      (obras, litigio, segunda residencia dentro del plazo, traslado,
+      dependencia). No accionable.
+    es_positivo: false
+    reglas:
+      - resolucion.decision == 'causa_justificada'
+      - resolucion.causa_justificada is not null
+
+  no_accionable_titularidad:
+    descripcion: >
+      Vivienda desocupada pero el titular no alcanza el umbral legal de
+      número de viviendas o el inmueble queda fuera del ámbito de la
+      ordenanza. "Estar vacío" no equivale a "ser accionable".
+    es_positivo: false
+    reglas:
+      - vivienda desocupada acreditada
+      - titular.num_viviendas_municipio < umbral_ordenanza
+
+  dudoso:
+    descripcion: >
+      Evidencia contradictoria tras las visitas previstas; requiere segunda
+      revisión o más información antes de resolver.
+    es_positivo: null
+    reglas:
+      - inspecciones con resultados contradictorios
+      - pendiente de segunda_revision
+
+  no_resuelto:
+    descripcion: Expediente caducado, prescrito o cerrado sin resolución de fondo.
+    es_positivo: null
+    reglas:
+      - fecha_cierre is not null
+      - resolucion is null
+
+  anulado:
+    descripcion: >
+      Declaración anulada en recurso administrativo o judicial. Cuenta como
+      error del proceso a efectos de coste de falsos positivos.
+    es_positivo: false
+    es_error_proceso: true
+    reglas:
+      - resolucion.recurso == 1
+      - resolucion.resultado_recurso == 'anulada'
+
+# Campos mínimos que debe traer cada expediente histórico cargado
+# (plantilla de carga: scripts/plantilla_carga_expedientes.csv)
+campos_obligatorios:
+  - id_expediente
+  - id_vivienda_o_ref_catastral
+  - fecha_apertura
+  - motivo_seleccion
+  - num_visitas
+  - fechas_visitas
+  - resultado_visitas
+  - respuesta_titular
+  - causa_justificada_alegada
+  - decision_final
+  - recurso
+  - resultado_recurso
+  - dias_tramitacion
+  - horas_personal

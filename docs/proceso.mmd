@@ -1,0 +1,39 @@
+%% Proceso genérico de detección, inspección, audiencia, resolución y recurso
+%% de vivienda desocupada (reconstruible por municipio en las entrevistas).
+%% Renderizable con mermaid; equivalente BPMN: cada subgraph = lane.
+
+flowchart TD
+    subgraph deteccion [Detección y priorización]
+        D1[Fuentes de indicios:<br>padrón, consumos, denuncias,<br>notificaciones devueltas] --> D2{Regla de<br>priorización}
+        D2 -->|candidato| D3[Revisión administrativa previa:<br>padrón + IBI + historial]
+        D2 -->|evidencia insuficiente| D0[Abstención:<br>a revisión humana]
+        D3 -->|descartable en gabinete| R1[Cierre sin visita]
+        D3 -->|procede visita| I1
+    end
+
+    subgraph inspeccion [Inspección]
+        I1[Apertura de expediente<br>motivo + p_selección registrados] --> I2[Visita 1<br>evidencia estructurada]
+        I2 --> I3{Resultado}
+        I3 -->|indicios de ocupación| R2[Propuesta de archivo]
+        I3 -->|dudoso| I4[Visitas 2..n<br>distintos días y horarios]
+        I4 --> I5{Persiste duda}
+        I5 -->|sí| I6[Segunda revisión<br>por otro inspector]
+        I3 -->|indicios de desocupación| A1
+        I5 -->|no| A1
+        I6 --> A1
+    end
+
+    subgraph audiencia [Audiencia al titular]
+        A1[Notificación al titular] --> A2{Alegaciones}
+        A2 -->|causa justificada acreditada| R3[Archivo por causa justificada]
+        A2 -->|titular bajo umbral legal| R4[Archivo: no accionable<br>por titularidad]
+        A2 -->|sin causa o no acreditada| RE1
+    end
+
+    subgraph resolucion [Resolución y recurso]
+        RE1[Declaración de desocupación<br>+ recargo según ordenanza] --> RE2{Recurso}
+        RE2 -->|no| F1[Firme: caso confirmado]
+        RE2 -->|sí| RE3{Resultado del recurso}
+        RE3 -->|desestimado| F1
+        RE3 -->|estimado| F2[Anulado:<br>error de proceso]
+    end

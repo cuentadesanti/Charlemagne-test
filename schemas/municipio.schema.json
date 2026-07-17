@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/municipio.schema.json",
+  "title": "Ficha municipal de auditoría de viabilidad",
+  "description": "Esquema para registrar procesos, fuentes de datos, restricciones y métricas de cada municipio auditado (entrevistas + investigación pública). Alimenta el scorecard de viabilidad.",
+  "type": "object",
+  "required": ["codigo_ine", "nombre"],
+  "properties": {
+    "codigo_ine": { "type": "string", "pattern": "^[0-9]{5}$" },
+    "nombre": { "type": "string" },
+    "comunidad_autonoma": { "type": "string" },
+    "poblacion": { "type": "integer", "minimum": 0 },
+    "parque_residencial": { "type": "integer", "minimum": 0 },
+
+    "ordenanza": {
+      "type": "object",
+      "properties": {
+        "aprobada": { "type": "boolean" },
+        "url": { "type": "string", "format": "uri" },
+        "fecha_aprobacion": { "type": "string", "format": "date" },
+        "definicion_desocupada": { "type": "string" },
+        "viviendas_minimas_titular": { "type": "integer" },
+        "meses_minimos_desocupacion": { "type": "integer" },
+        "recargo_pct": { "type": "number" },
+        "medios_prueba_admitidos": { "type": "array", "items": { "type": "string" } },
+        "procedimiento_audiencia": { "type": "string" },
+        "causas_justificadas": { "type": "array", "items": { "type": "string" } },
+        "area_responsable": { "type": "string" }
+      }
+    },
+
+    "proceso_actual": {
+      "type": "object",
+      "description": "Respuestas de la guía de entrevista (docs/plantillas/guia_entrevista.md)",
+      "properties": {
+        "origen_candidatos": { "type": "array", "items": { "type": "string" } },
+        "informacion_previa_inspector": { "type": "string" },
+        "casos_investigados_anuales": { "type": "integer" },
+        "visitas_por_expediente": { "type": "number" },
+        "proporcion_declaraciones": { "type": "number", "minimum": 0, "maximum": 1 },
+        "razones_descarte_frecuentes": { "type": "array", "items": { "type": "string" } },
+        "expedientes_recurridos_anuales": { "type": "integer" },
+        "expedientes_anulados_anuales": { "type": "integer" },
+        "coste_politico_juridico_tolerable": { "type": "string" },
+        "datos_utilizables_para_priorizar": { "type": "array", "items": { "type": "string" } },
+        "identificador_comun": {
+          "type": "object",
+          "properties": {
+            "existe": { "type": "boolean" },
+            "cual": { "type": "string" },
+            "cobertura_estimada": { "type": "number" }
+          }
+        }
+      }
+    },
+
+    "fuentes_datos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["nombre", "unidad_espacial", "categoria_juridica"],
+        "properties": {
+          "nombre": { "type": "string" },
+          "unidad_espacial": { "enum": ["vivienda", "edificio", "parcela", "direccion", "seccion_censal", "distrito", "municipio"] },
+          "periodicidad": { "type": "string" },
+          "cobertura_temporal": { "type": "string" },
+          "cobertura_universo": { "type": "number", "minimum": 0, "maximum": 1 },
+          "identificador": { "type": "string" },
+          "pct_faltantes": { "type": "number", "minimum": 0, "maximum": 1 },
+          "enlazable_padron_ibi": { "type": "boolean" },
+          "historico_disponible": { "type": "boolean" },
+          "categoria_juridica": {
+            "enum": ["publico", "interno", "convenio", "eipd", "problematico"],
+            "description": "Matriz jurídica: público / utilizable internamente / requiere convenio / requiere evaluación de impacto / especialmente problemático"
+          }
+        }
+      }
+    },
+
+    "restricciones": {
+      "type": "object",
+      "properties": {
+        "dpd_consultado": { "type": "boolean" },
+        "eipd_necesaria": { "type": "boolean" },
+        "base_juridica": { "type": "string" },
+        "limite_falsos_positivos": { "type": "string" }
+      }
+    },
+
+    "metricas_scorecard": {
+      "type": "object",
+      "description": "Entradas para vivienda_vacia.scorecard.evaluar_scorecard",
+      "properties": {
+        "acceso_expedientes": { "type": "boolean" },
+        "tasa_linkage": { "type": "number" },
+        "cobertura_indicadores": { "type": "number" },
+        "n_expedientes": { "type": "integer" },
+        "n_positivos": { "type": "integer" },
+        "baseline_supera_aleatoria": { "type": "boolean" },
+        "tolerancia_fp_definida": { "type": "boolean" },
+        "ranking_accionable": { "type": "boolean" },
+        "ordenanza_aprobada": { "type": "boolean" },
+        "voluntad_politica": { "type": "boolean" },
+        "datos_abiertos": { "type": "boolean" },
+        "empresa_municipal_vivienda": { "type": "boolean" },
+        "capacidad_inspectora": { "type": "integer" },
+        "experiencia_previa": { "type": "boolean" },
+        "colaboracion_academica": { "type": "boolean" }
+      }
+    },
+
+    "contactos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cargo": { "type": "string" },
+          "unidad": { "type": "string" },
+          "correo_institucional": { "type": "string" },
+          "fuente_publica": { "type": "string", "format": "uri" }
+        }
+      }
+    }
+  }
+}

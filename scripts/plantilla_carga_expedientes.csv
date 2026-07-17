@@ -1,0 +1,3 @@
+id_expediente,id_vivienda_o_ref_catastral,fecha_apertura,motivo_seleccion,p_seleccion,num_visitas,fechas_visitas,resultado_visitas,respuesta_titular,causa_justificada_alegada,decision_final,recurso,resultado_recurso,dias_tramitacion,horas_personal
+EXP-2023-0001,1234567AB1234C0001XY,2023-02-14,regla_padron,,3,2023-03-01|2023-03-12|2023-04-02,dudoso|indicios_desocupacion|indicios_desocupacion,alegaciones_presentadas,,declarada_desocupada,0,,210,26.5
+EXP-2023-0002,1234567AB1234C0002XZ,2023-02-14,denuncia,,1,2023-03-03,indicios_ocupacion,sin_respuesta,,archivado,0,,45,4.0
