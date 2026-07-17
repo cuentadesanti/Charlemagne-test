@@ -1,60 +1,88 @@
-COVER LETTER — [Fellowship / Programa]
-[Nombre] · [correo] · [teléfono] · [fecha]
-Repositorio: https://github.com/cuentadesanti/Charlemagne-test (rama claude/vivienda-vacia-factibilidad-b58d61)
+Charlemagne Prize Fellowship – Cover Letter
 
----
+Applicant: [Your name]
+Proposed host and mentor: [Iñaki Úcar, UC3M / updated host]
 
-[BORRADOR — sustituye o borra lo que no te sirva. Los tres párrafos de
-resultados están respaldados por docs/afirmaciones.csv y los informes de
-investigacion/.]
+Dear Members of the Charlemagne Prize Fellowship Selection Committee,
 
-Dear [Selection Committee],
+Europe's housing challenge is not only a lack of data. It is an
+institutional difficulty in turning fragmented evidence into defensible
+decisions. In Vitoria-Gasteiz, one of the few Spanish municipalities
+actively applying housing-related tax surcharges, a large majority of
+objections to provisional assessments have reportedly succeeded. Whatever
+the individual causes, this illustrates how difficult it is to translate
+administrative indicators into decisions that remain valid after review.
+Elsewhere, legal mechanisms such as the surcharge on long-term vacant
+homes under Article 72.4 of the Ley Reguladora de las Haciendas Locales,
+expanded up to 150% by Law 12/2023, remain unevenly implemented.
 
-Spain has solid housing denominators and a fragmented infrastructure for
-turning them into decisions. Municipalities recently gained the legal
-authority to surcharge long-term vacant housing (Ley 12/2023), yet most
-lack an operational process for identifying and verifying candidate
-dwellings. My project asks a narrow, decision-first question: with the
-same fixed inspection budget, how many more legally actionable cases
-would a better-ordered candidate list have found?
+I am applying for the Charlemagne Prize Fellowship to address this
+bottleneck by developing the Uncertainty-Aware Housing Inspection
+Framework. This open-source framework will help municipalities move from
+rigid rule-based screening towards explicit uncertainty modelling. It
+will not claim that an algorithm can determine whether a particular
+dwelling is empty. Instead, it will rank candidate properties,
+communicate the strength and limitations of the available evidence, and
+help allocate scarce inspection capacity while preserving human and legal
+review.
 
-Rather than proposing to explore whether this is feasible, I have already
-begun testing it. Preliminary feasibility work across four municipalities
-shows that open INSPIRE cadastral data accurately reproduce more than 98%
-of the municipal housing stock, but identify dwellings only as
-building-level counts rather than actionable residential units. In
-Catalonia, however, an open register of 3.55 million habitability
-certificates provides a previously underused dwelling-level
-administrative spine: in Terrassa, 92.3% of records carry a valid
-cadastral reference, and 95-97% of certificate parcels link exactly to
-INSPIRE buildings covering roughly 90% of the housing stock. Finally, a
-review of sixteen municipal regimes reveals a recurring implementation
-gap: legal authority to surcharge vacancy without an operational process
-to identify and verify candidates — Santiago de Compostela has the
-ordinance in force and zero applications, while Vitoria-Gasteiz, with an
-executable administrative rule, surcharged 4,120 dwellings in 2026.
+Preliminary feasibility work has already established the project's
+technical foundations. Across several Spanish municipalities, open
+INSPIRE cadastral data reproduce more than 98% of the municipal housing
+stock, but represent dwellings only as building-level counts. In
+Catalonia, I identified an underused public dataset of 3.55 million
+habitability-certificate records that provides a dwelling-linked
+administrative backbone. In Terrassa and Mataró, 95–97% of valid
+cadastral references can be linked directly to INSPIRE buildings,
+reaching parcels that contain approximately 90% of the residential stock.
+These results show both the strength of Europe's existing data
+infrastructure and the precise point at which municipal cooperation
+becomes necessary.
 
-The project will first construct and audit a reproducible,
-dwelling-linked residential data spine using open cadastral, habitability
-and census records. It will then test whether adding secure municipal
-administrative evidence improves inspection prioritization under a fixed
-budget. Where historical inspection outcomes are available, the
-evaluation will compare confirmed actionable cases per inspection against
-current rule-based selection. Where they are not, the open-data
-infrastructure will support aggregate benchmarking and decision
-simulations without claiming dwelling-level ground truth.
+To guarantee viability within the twelve-month fellowship, the project
+follows two complementary tracks. The Open Infrastructure Track will use
+public data to build a reproducible residential backbone, document its
+coverage and biases, and develop transparent decision simulations, with
+Terrassa and Mataró as pilot cases. The Municipal Validation Track will
+seek direct cooperation with a local authority to test whether tax-roll,
+population, utility and historical inspection data improve the number of
+legally actionable cases identified under a fixed inspection budget.
+Synthetic simulations suggest that internal administrative sources may
+add substantially more value than open spatial data alone, but the
+fellowship will test the magnitude of that gain empirically.
 
-The technical risk is largely retired: the data model, selection
-policies, evaluation design (temporal and leave-one-municipality-out
-splits, block bootstrap, pre-registered null hypothesis), power analysis
-and go/no-go scorecard are built, tested and open. The remaining risk is
-institutional access — municipal tax rolls and closed inspection case
-files — and I have converted it into a concrete contact package for the
-two best-instrumented candidate municipalities (Terrassa and Mataró),
-with measured linkage quality and six specific operational questions.
+This project directly responds to the theme Debugging Europe: Building
+Capability in an Unfamiliar World. The institutional bug is not simply
+missing information. It is the expectation that public authorities must
+eliminate uncertainty before acting, rather than manage it transparently
+through evidence thresholds, legal safeguards, human review and explicit
+abstention when the evidence is insufficient.
 
-[Párrafo personal: quién eres, por qué tú, encaje con el programa.]
+My motivation comes from direct experience building spatial
+tax-intelligence infrastructure for the Mexico City Ministry of Finance.
+Under severe data and resource constraints, I used probabilistic record
+linkage, geospatial analysis and statistical modelling to identify tax
+anomalies and direct administrative attention. Transferring this
+capability to Europe's richer but highly fragmented administrative
+ecosystem would demonstrate that building state capacity does not always
+require collecting more data. It can also mean learning to make better,
+more accountable decisions with the imperfect evidence institutions
+already hold.
 
-Thank you for your consideration.
+With the mentorship of [Mentor] at [Institution], I will combine
+methodological development with institutional and legal analysis,
+producing open software, an auditable inspection protocol and an
+empirical assessment of when uncertainty-aware prioritisation creates
+public value. The fellowship would connect my experience building
+public-sector data systems with doctoral research beginning in late 2027,
+helping ensure that the framework continues to develop beyond the
+fellowship year.
 
-[Firma]
+I would be honoured to contribute a practical response to the challenge
+of debugging Europe: not another system that promises certainty, but an
+institutional capability for acting responsibly when certainty is
+unavailable.
+
+Sincerely,
+
+[Your name]
